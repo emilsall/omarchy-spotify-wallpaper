@@ -3,6 +3,7 @@ import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Panel {
@@ -14,8 +15,8 @@ Panel {
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color accent: Color.accent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color accent: Commons.Color.accent
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   readonly property bool widgetEnabled: setting("enabled", "On") !== "Off"
@@ -251,7 +252,7 @@ Panel {
               visible: root.installOutput !== ""
               width: parent.width
               text: root.installOutput
-              color: Color.urgent
+              color: Commons.Color.urgent
               font.family: root.fontFamily
               font.pixelSize: Style.font.bodySmall
               wrapMode: Text.WordWrap
@@ -303,7 +304,7 @@ Panel {
             options: root.cropOptions
             value: root.cropMode
             foreground: root.foreground
-            background: Color.popups.background
+            background: Commons.Color.popups.background
             accent: root.accent
             fontFamily: root.fontFamily
             fontSize: Style.font.body
@@ -363,7 +364,7 @@ Panel {
             options: root.sectionOptions
             value: root.barSection
             foreground: root.foreground
-            background: Color.popups.background
+            background: Commons.Color.popups.background
             accent: root.accent
             fontFamily: root.fontFamily
             fontSize: Style.font.body
@@ -376,7 +377,7 @@ Panel {
             visible: root.placementError !== ""
             width: parent.width
             text: root.placementError
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.bodySmall
             wrapMode: Text.WordWrap
