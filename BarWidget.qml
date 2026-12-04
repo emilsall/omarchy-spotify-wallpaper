@@ -3,6 +3,7 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -139,7 +140,7 @@ BarWidget {
         source: iconImage
         anchors.fill: parent
         colorization: 1.0
-        colorizationColor: root.bar ? root.bar.barForeground : Color.foreground
+        colorizationColor: root.bar ? root.bar.barForeground : Commons.Color.foreground
       }
     }
   }
