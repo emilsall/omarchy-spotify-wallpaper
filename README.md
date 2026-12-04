@@ -1,5 +1,12 @@
 # Spotify Album Wallpaper
 
+> [!IMPORTANT]
+> This plugin is succeeded by **[Now Playing Wallpaper](https://github.com/emilsall/omarchy-now-playing-wallpaper)**,
+> which works with any music player (Spotify, YouTube Music, Apple Music, Tidal,
+> Deezer, browsers, ...) and fetches the highest-resolution cover available.
+> New features go there; this repository only receives critical fixes.
+> To switch, remove this plugin (see [Uninstall](#uninstall)) and install the new one.
+
 Shows the currently playing Spotify album art on the monitor you choose while
 leaving Omarchy's normal theme wallpaper visible everywhere else. The album-art
 layer is removed when playback stops or Spotify closes.
