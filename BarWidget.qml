@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import qs.Commons
@@ -9,8 +8,6 @@ import qs.Ui
 BarWidget {
   id: root
   moduleName: "emilsall.spotify-wallpaper"
-
-  readonly property string iconSource: Qt.resolvedUrl("disc-album.svg")
 
   readonly property bool enabled: setting("enabled", "On") !== "Off"
   readonly property string cropMode: setting("cropMode", "fullscreen")
@@ -121,26 +118,26 @@ BarWidget {
     }
   }
 
+  // BarIconContent loads this into an unsized Loader, gives the empty wrapper
+  // a canvas, and scales the content by its measured painted bounds. So the
+  // wrapper must not anchor to its parent (that pins it to 0×0), and the icon
+  // must be an item the bounds pass can measure — not an Image under a
+  // MultiEffect. Draw disc-album.svg natively instead, like the shell's own
+  // icons: a 20-unit disc with a 4-unit hole is a ring with a 0.4 border.
   Component {
     id: iconComponent
     Item {
-      anchors.fill: parent
-      Image {
-        id: iconImage
-        anchors.fill: parent
-        source: root.iconSource
-        sourceSize.width: 64
-        sourceSize.height: 64
-        smooth: true
-        mipmap: true
-        fillMode: Image.PreserveAspectFit
-        visible: true
-      }
-      MultiEffect {
-        source: iconImage
-        anchors.fill: parent
-        colorization: 1.0
-        colorizationColor: root.bar ? root.bar.barForeground : Commons.Color.foreground
+      Rectangle {
+        readonly property real size: button.iconSize
+        width: size
+        height: size
+        x: (parent.width - width) / 2
+        y: (parent.height - height) / 2
+        radius: size / 2
+        color: "transparent"
+        border.width: size * 0.4
+        border.color: button.foreground
+        antialiasing: true
       }
     }
   }

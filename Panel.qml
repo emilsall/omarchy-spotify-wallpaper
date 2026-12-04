@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell.Io
 import qs.Commons
@@ -169,26 +168,16 @@ Panel {
               foreground: root.foreground
               fontFamily: root.fontFamily
               iconOpacity: root.widgetEnabled ? 1.0 : 0.5
+              // Same native disc as the bar icon (disc-album.svg: a ring).
               iconComponent: Component {
-                Item {
+                Rectangle {
                   width: Style.font.display * 1.2
                   height: width
-                  layer.enabled: true
-                  layer.smooth: true
-                  layer.effect: MultiEffect {
-                    source: heroIcon
-                    colorization: 1.0
-                    colorizationColor: root.foreground
-                  }
-                  Image {
-                    id: heroIcon
-                    anchors.fill: parent
-                    source: Qt.resolvedUrl("disc-album.svg")
-                    sourceSize.width: 64
-                    sourceSize.height: 64
-                    smooth: true
-                    mipmap: true
-                  }
+                  radius: width / 2
+                  color: "transparent"
+                  border.width: width * 0.4
+                  border.color: root.foreground
+                  antialiasing: true
                 }
               }
               trailingControl: Component {
@@ -310,7 +299,7 @@ Panel {
             fontFamily: root.fontFamily
             fontSize: Style.font.body
             focusable: false
-            onChanged: root.updateSetting("cropMode", value)
+            onChanged: function(value) { root.updateSetting("cropMode", value) }
           }
 
           PanelSeparator {
@@ -405,7 +394,7 @@ Panel {
             fontSize: Style.font.body
             focusable: false
             enabled: !placementProc.running
-            onChanged: root.moveToSection(value)
+            onChanged: function(value) { root.moveToSection(value) }
           }
 
           Text {
