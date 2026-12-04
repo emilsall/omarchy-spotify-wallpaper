@@ -129,7 +129,9 @@ Panel {
     open: root.opened
     focusTarget: keyCatcher
     contentWidth: panel.fittedContentWidth(Style.space(340))
-    contentHeight: panel.fittedContentHeight(panelColumn.implicitHeight, Style.space(520))
+    // No fixed cap: fittedContentHeight already limits the card to the screen,
+    // so the panel only scrolls when the screen is genuinely too short.
+    contentHeight: panel.fittedContentHeight(panelColumn.implicitHeight)
 
     PanelKeyCatcher {
       id: keyCatcher
@@ -146,11 +148,12 @@ Panel {
         boundsBehavior: Flickable.StopAtBounds
         flickableDirection: Flickable.VerticalFlick
         interactive: contentHeight > height
-        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+        ScrollBar.vertical: ScrollBar { id: panelScrollBar; policy: ScrollBar.AsNeeded }
 
         Column {
           id: panelColumn
-          width: panelFlick.width
+          // Leave the scrollbar its own gutter instead of drawing over controls.
+          width: panelFlick.width - (panelFlick.interactive ? panelScrollBar.width + Style.space(8) : 0)
           spacing: Style.space(14)
 
           // Exposed for the hero's trailingControl, whose `root` resolves to

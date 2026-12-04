@@ -8,6 +8,12 @@ set -euo pipefail
 # the plugin ID stay in sync automatically.
 PLUGIN_ID="$(basename "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)")"
 
+# The service runs this script for days, and bash keeps the copy it parsed at
+# startup — so a plugin update (git pull) would otherwise only take effect after
+# a manual service restart. The main loop re-execs when the file changes.
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+SELF_MTIME="$(stat -c %Y "$SELF" 2>/dev/null || echo 0)"
+
 STATE_DIR="$HOME/.local/state/omarchy/spotify-wallpaper"
 CACHE_DIR="$HOME/.cache/omarchy/spotify-wallpaper"
 SHELL_JSON="$HOME/.config/omarchy/shell.json"
@@ -571,7 +577,19 @@ if [[ -f "$ACTIVE_WALLPAPER_FILE" ]]; then
     fi
 fi
 
+reload_if_updated() {
+    local mtime
+    mtime=$(stat -c %Y "$SELF" 2>/dev/null || echo "$SELF_MTIME")
+    [[ "$mtime" == "$SELF_MTIME" ]] && return 0
+    # Only switch to a complete, parseable script (an update may be mid-write).
+    if bash -n "$SELF" 2>/dev/null; then
+        log "Script updated on disk — reloading"
+        exec "$SELF"
+    fi
+}
+
 while true; do
+    reload_if_updated
     config_output=$(read_config)
     config_enabled=$(echo "$config_output" | sed -n '1p')
     config_crop=$(echo "$config_output" | sed -n '2p')

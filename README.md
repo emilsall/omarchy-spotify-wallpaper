@@ -211,6 +211,7 @@ v1.4.4 - fix the crossfade never starting: the image status handlers that trigge
 v1.4.5 - Omarchy 4.5 / 4.6+ (Qt 6.12) compatibility: theme colors are read through `Commons.Color`, since Qt 6.12's own `QtQuick.Color` type shadows a bare `Color`  
 v1.4.6 - adjustable artwork size in Centered mode (10–100% of the screen's shorter side, default 75%), thanks to @c8h10n4o2-b  
 v1.4.7 - fix the bar icon not drawing on newer Omarchy shells (the icon is now drawn natively so the bar can measure and scale it)  
+v1.4.8 - the wallpaper service picks up plugin updates by itself (so new settings like artwork size apply without a manual restart); the settings panel grows to fit the screen instead of scrolling at 520 px, and its scrollbar no longer covers controls  
 
 ## Contributors
 
