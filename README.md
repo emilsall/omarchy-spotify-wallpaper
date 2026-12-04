@@ -209,6 +209,7 @@ v1.4.2 - no more theme-wallpaper flash between tracks (1 s playback-stop debounc
 v1.4.3 - fix album art lagging one track behind: metadata is read as a single atomic playerctl snapshot, and a track change waits briefly for Spotify's artUrl to settle before rendering  
 v1.4.4 - fix the crossfade never starting: the image status handlers that trigger the reveal were missing, so the wallpaper stayed one track behind  
 v1.4.5 - Omarchy 4.5 / 4.6+ (Qt 6.12) compatibility: theme colors are read through `Commons.Color`, since Qt 6.12's own `QtQuick.Color` type shadows a bare `Color`  
+v1.4.6 - adjustable artwork size in Centered mode (10–100% of the screen's shorter side, default 75%), thanks to @c8h10n4o2-b  
 
 ## Contributors
 
